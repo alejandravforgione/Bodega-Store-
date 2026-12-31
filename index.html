@@ -18,54 +18,71 @@
         BODEGA STUDIO
       </a>
 
-      <nav class="flex items-center gap-4 sm:gap-6 text-xs overflow-x-auto">
-        <button type="button" data-filter="all" class="nav-tab-btn active py-4 whitespace-nowrap">Todo</button>
-        <button type="button" data-filter="figuras" class="nav-tab-btn py-4 whitespace-nowrap">Figuras 3D</button>
-        <button type="button" data-filter="stl" class="nav-tab-btn py-4 whitespace-nowrap">Archivos STL</button>
-        <button type="button" data-filter="merch" class="nav-tab-btn py-4 whitespace-nowrap">Merch</button>
+      <nav class="hidden md:flex items-center gap-6 text-xs text-[#666666]">
+        <a href="#catalogo" data-filter="all" class="hover:text-[#111111] transition-colors">Todo</a>
+        <a href="#catalogo" data-filter="figuras" class="hover:text-[#111111] transition-colors">Figuras 3D</a>
+        <a href="#catalogo" data-filter="stl" class="hover:text-[#111111] transition-colors">Archivos STL</a>
+        <a href="#catalogo" data-filter="merch" class="hover:text-[#111111] transition-colors">Merch</a>
+        <a href="#contacto" class="hover:text-[#111111] transition-colors">Contacto</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="https://patreon.com/ForgioneArts?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink" target="_blank" rel="noopener noreferrer"
-           class="hidden sm:inline-block px-3 py-1.5 rounded bg-[#111111] text-white text-xs font-medium hover:bg-[#333333] whitespace-nowrap">
+        <a
+          href="https://patreon.com/ForgioneArts?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-block px-3 py-1.5 rounded bg-[#111111] text-white text-xs font-medium hover:bg-[#333333] whitespace-nowrap"
+        >
           Apoyar en Patreon
         </a>
-        <button id="btn-open-order" type="button" class="text-xs text-[#666666] hover:text-[#111111] underline underline-offset-4 whitespace-nowrap">
-          Solicitar / Contacto
+        <button id="btn-open-order" type="button" class="btn-gallery-secondary px-3 py-1.5 rounded text-xs whitespace-nowrap">
+          Pedir
         </button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-    <!-- Banner de creador -->
-    <section class="gallery-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1 max-w-xl">
-        <span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-[#F2F2F2] border border-[#E5E5E5]">
-          Tienda de creador digital
-        </span>
-        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">Bodega Studio</h1>
-        <p class="text-sm text-[#666666]">
-          Figuras 3D, archivos STL y merch. Envía tu solicitud y te contacto por correo para coordinar el pago y la entrega.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        <button id="hero-order-btn" type="button" class="btn-gallery-primary px-4 py-2 rounded text-xs">
-          Hacer un pedido
-        </button>
-        <a href="https://patreon.com/ForgioneArts?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink" target="_blank" rel="noopener noreferrer"
-           class="btn-gallery-secondary px-4 py-2 rounded text-xs">
-          Patreon
-        </a>
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
+      <div class="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-[#666666]">Catálogo activo</p>
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight mt-1">Bodega Studio</h1>
+          <p class="text-sm text-[#666666] mt-2">
+            Piezas impresas en 3D, archivos STL y ediciones limitadas. Solicita disponibilidad o un encargo directo.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="hero-order-btn" type="button" class="btn-gallery-primary px-4 py-2 rounded text-xs">
+            Hacer un pedido
+          </button>
+          <a
+            href="https://patreon.com/ForgioneArts?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gallery-secondary px-4 py-2 rounded text-xs"
+          >
+            Patreon
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Catálogo -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between border-b border-[#E5E5E5] pb-2.5">
-        <h2 id="catalog-heading" class="text-sm font-semibold">Todo</h2>
-        <span id="catalog-count" class="text-xs text-[#666666]"></span>
+    <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="flex items-baseline gap-3">
+          <h2 id="catalog-heading" class="text-lg font-semibold">Todo</h2>
+          <span id="catalog-count" class="text-xs text-[#666666]">Cargando...</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded border border-[#E5E5E5] bg-white">Todo</button>
+          <button type="button" data-filter="figuras" class="filter-btn px-3 py-1.5 rounded border border-[#E5E5E5] bg-white">Figuras 3D</button>
+          <button type="button" data-filter="stl" class="filter-btn px-3 py-1.5 rounded border border-[#E5E5E5] bg-white">Archivos STL</button>
+          <button type="button" data-filter="merch" class="filter-btn px-3 py-1.5 rounded border border-[#E5E5E5] bg-white">Merch</button>
+        </div>
       </div>
+
       <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <div class="col-span-full gallery-card p-6 text-center text-xs text-[#666666]">
           Cargando catálogo...
@@ -74,96 +91,95 @@
     </section>
   </main>
 
-  <footer class="bg-white border-t border-[#E5E5E5] py-4 px-4 sm:px-6 lg:px-8 text-xs text-[#666666]">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>BODEGA STUDIO</span>
+  <footer id="contacto" class="bg-white border-t border-[#E5E5E5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#666666]">
+      <div>
+        <p class="font-semibold text-[#111111]">Bodega Studio</p>
+        <p class="mt-0.5">Pedidos y consultas: lic.alejandraforgione@gmail.com</p>
+      </div>
       <div class="flex items-center gap-4">
-        <a href="https://patreon.com/ForgioneArts?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink" target="_blank" rel="noopener noreferrer" class="hover:text-[#111111] underline underline-offset-4">
+        <button id="footer-open-order" type="button" class="underline hover:text-[#111111]">Solicitar pieza</button>
+        <a
+          href="https://patreon.com/ForgioneArts?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline hover:text-[#111111]"
+        >
           Patreon
         </a>
-        <button id="footer-open-order" type="button" class="hover:text-[#111111] underline underline-offset-4">
-          Solicitar pedido
-        </button>
       </div>
     </div>
   </footer>
 
-  <!-- Modal ficha de producto -->
-  <div id="product-detail-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true">
-    <div class="modal-backdrop-area absolute inset-0"></div>
-    <div class="modal-container relative w-full max-w-3xl bg-white border border-[#E5E5E5] rounded-lg overflow-hidden z-10 max-h-[90vh] flex flex-col">
-      <div class="px-5 py-3 border-b border-[#E5E5E5] flex items-center justify-between">
-        <span id="detail-meta" class="text-xs text-[#666666]"></span>
-        <button type="button" class="close-modal-btn btn-gallery-secondary px-2.5 py-1 rounded text-xs">Cerrar</button>
+  <!-- Modal detalle -->
+  <div id="product-detail-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="modal-backdrop-area fixed inset-0 bg-black/50"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-white rounded-xl border border-[#E5E5E5] overflow-hidden shadow-xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#E5E5E5]">
+        <p id="detail-meta" class="text-xs text-[#666666]">Bodega Studio</p>
+        <button type="button" class="close-modal-btn text-xs text-[#666666] hover:text-[#111111]">Cerrar</button>
       </div>
-      <div class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-        <div id="detail-media" class="aspect-square rounded bg-[#EFEFEF] overflow-hidden"></div>
-        <div class="space-y-4">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <span id="detail-status" class="text-xs text-[#666666]"></span>
-              <span id="detail-price" class="text-base font-semibold"></span>
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div id="detail-media" class="aspect-square md:aspect-auto bg-[#EFEFEF]"></div>
+        <div class="p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-[#666666]">
+              <span id="detail-status">Disponible</span>
+              <span id="detail-price" class="font-semibold text-[#111111]"></span>
             </div>
-            <h2 id="detail-title" class="text-xl font-semibold"></h2>
+            <h3 id="detail-title" class="text-lg font-semibold mt-1"></h3>
+            <p id="detail-notes" class="text-xs text-[#666666] mt-2 leading-relaxed"></p>
+            <dl id="detail-specs" class="mt-4 space-y-1.5 text-xs border-t border-[#E5E5E5] pt-3"></dl>
           </div>
-          <p id="detail-notes" class="text-xs sm:text-sm text-[#666666] leading-relaxed"></p>
-          <dl id="detail-specs" class="space-y-1.5 pt-2 border-t border-[#E5E5E5] text-xs"></dl>
-
           <button id="detail-request-btn" type="button" class="btn-gallery-primary w-full py-2.5 rounded text-xs">
-            Solicitar este modelo
+            Pedir esta pieza
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Formulario de Solicitud (sin datos de tarjeta ni WhatsApp público) -->
-  <div id="order-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" role="dialog" aria-modal="true">
-    <div class="modal-backdrop-area absolute inset-0"></div>
-    <div class="modal-container relative w-full max-w-md bg-white border border-[#E5E5E5] rounded-lg overflow-hidden z-10 max-h-[92vh] flex flex-col">
-      <div class="px-5 py-3 border-b border-[#E5E5E5] flex items-center justify-between">
-        <h2 class="text-sm font-semibold">Solicitud de compra</h2>
-        <button type="button" class="close-modal-btn btn-gallery-secondary px-2.5 py-1 rounded text-xs">Cerrar</button>
+  <!-- Modal pedido -->
+  <div id="order-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="modal-backdrop-area fixed inset-0 bg-black/50"></div>
+    <div class="relative z-10 w-full max-w-md bg-white rounded-xl border border-[#E5E5E5] overflow-hidden shadow-xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#E5E5E5]">
+        <h3 class="text-sm font-semibold">Solicitar pedido</h3>
+        <button type="button" class="close-modal-btn text-xs text-[#666666] hover:text-[#111111]">Cerrar</button>
       </div>
-
-      <form id="order-form" action="https://formsubmit.co/lic.alejandraforgione@gmail.com" method="POST"
-            class="p-5 overflow-y-auto space-y-3 text-xs">
-        <input type="hidden" name="_subject" value="Nueva solicitud de pedido — Bodega Studio">
+      <form
+        id="order-form"
+        action="https://formsubmit.co/lic.alejandraforgione@gmail.com"
+        method="POST"
+        class="p-5 space-y-3.5 text-xs"
+      >
+        <input type="hidden" name="_subject" value="Nuevo pedido — Bodega Studio">
         <input type="hidden" name="_captcha" value="false">
 
-        <p class="text-[#666666]">
-          No pedimos datos de tarjeta. Déjanos tu solicitud y te contactaremos por correo para coordinar el pago y la entrega.
-        </p>
-
-        <div class="space-y-1">
-          <label for="order-email" class="font-medium text-[#111111]">Tu email *</label>
-          <input id="order-email" name="email" type="email" required placeholder="tu@correo.com"
-                 class="w-full px-3 py-2 rounded border border-[#E5E5E5] focus:outline-none focus:border-[#111111]">
+        <div>
+          <label for="order-name" class="block text-[#666666] mb-1">Nombre</label>
+          <input id="order-name" name="nombre" type="text" required class="w-full px-3 py-2 rounded border border-[#E5E5E5]">
+        </div>
+        <div>
+          <label for="order-email" class="block text-[#666666] mb-1">Correo electrónico</label>
+          <input id="order-email" name="email" type="email" required class="w-full px-3 py-2 rounded border border-[#E5E5E5]">
+        </div>
+        <div>
+          <label for="order-model" class="block text-[#666666] mb-1">Modelo o pieza</label>
+          <input id="order-model" name="modelo" type="text" required class="w-full px-3 py-2 rounded border border-[#E5E5E5]">
+        </div>
+        <div>
+          <label for="order-notes" class="block text-[#666666] mb-1">Notas / cantidad / envío</label>
+          <textarea id="order-notes" name="notas" rows="3" class="w-full px-3 py-2 rounded border border-[#E5E5E5]"></textarea>
         </div>
 
-        <div class="space-y-1">
-          <label for="order-name" class="font-medium text-[#111111]">Nombre completo *</label>
-          <input id="order-name" name="nombre" type="text" required placeholder="Tu nombre y apellido"
-                 class="w-full px-3 py-2 rounded border border-[#E5E5E5] focus:outline-none focus:border-[#111111]">
-        </div>
+        <button type="submit" class="btn-gallery-primary w-full py-2.5 rounded text-xs">
+          Enviar solicitud
+        </button>
+      </form>
+    </div>
+  </div>
 
-        <div class="space-y-1">
-          <label for="order-phone" class="font-medium text-[#111111]">Teléfono / WhatsApp (opcional)</label>
-          <input id="order-phone" name="telefono" type="tel" placeholder="+58 412 1234567"
-                 class="w-full px-3 py-2 rounded border border-[#E5E5E5] focus:outline-none focus:border-[#111111]">
-        </div>
-
-        <div class="space-y-1">
-          <label for="order-model" class="font-medium text-[#111111]">Modelo que quieres *</label>
-          <input id="order-model" name="modelo" type="text" required placeholder="Ej: Busto Hulk Hand-Painted"
-                 class="w-full px-3 py-2 rounded border border-[#E5E5E5] focus:outline-none focus:border-[#111111]">
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div class="space-y-1">
-            <label for="order-qty" class="font-medium text-[#111111]">Cantidad *</label>
-            <input id="order-qty" name="cantidad" type="number" min="1" value="1" required
-                   class="w-full px-3 py-2 rounded border border-[#E5E5E5] focus:outline-none focus:border-[#111111]">
-          </div>
-          <div class="space-y-1">
-            <label for="order-method" class="font-medium text-[#
+  <script defer src="./assets/js/app.js"></script>
+</body>
+</html>
