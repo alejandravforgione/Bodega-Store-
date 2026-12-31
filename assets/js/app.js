@@ -1,10 +1,39 @@
 const CATALOG_CSV_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vQyDG7nYL0wG5O1I4Y7ktZVhR1JfefxCAp7coHEK4hfGJYK3a5pc4c9s49dHqPKRDZ9VVuQH2-OXs64/pub?gid=0&single=true&output=csv";
 
+const FORMSUBMIT_ACTION = "https://formsubmit.co/lic.alejandraforgione@gmail.com";
+
 const FALLBACK_ITEMS = [
-  { id: "fig-01", titulo: "Busto Hulk", categoria: "Figuras 3D", precio: "20.00", moneda: "USD", activo: true, notas: "Edición de prueba local." },
-  { id: "fig-02", titulo: "Batimobil Version Personalizada", categoria: "Figuras 3D", precio: "12.00", moneda: "USD", activo: true, notas: "Edición de prueba local." },
-  { id: "fig-03", titulo: "Porta-incienso Buda", categoria: "Figuras 3D", precio: "8.00", moneda: "USD", activo: true, notas: "Edición de prueba local." }
+  {
+    id: "fig-01",
+    titulo: "Busto Hulk",
+    categoria: "Figuras 3D",
+    precio: "20.00",
+    moneda: "USD",
+    estado: "Disponible",
+    activo: true,
+    notas: "Edición de prueba local."
+  },
+  {
+    id: "fig-02",
+    titulo: "Batimobil Version Personalizada",
+    categoria: "Figuras 3D",
+    precio: "12.00",
+    moneda: "USD",
+    estado: "Disponible",
+    activo: true,
+    notas: "Edición de prueba local."
+  },
+  {
+    id: "fig-03",
+    titulo: "Porta-incienso Buda",
+    categoria: "Figuras 3D",
+    precio: "8.00",
+    moneda: "USD",
+    estado: "Disponible",
+    activo: true,
+    notas: "Edición de prueba local."
+  }
 ];
 
 const state = { items: [], filter: "all", selectedItem: null };
@@ -98,13 +127,34 @@ function escapeHtml(v) {
     .replace(/"/g, "&quot;");
 }
 
+function fetchWithTimeout(url, ms = 3000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  return fetch(url, { cache: "no-store", signal: controller.signal }).finally(() =>
+    clearTimeout(timer)
+  );
+}
+
 async function loadItems() {
   const localData = Array.isArray(window.CATALOG_DATA)
     ? window.CATALOG_DATA.filter((i) => i.activo !== false)
     : [];
 
+  if (CATALOG_CSV_URL) {
+    try {
+      const sep = CATALOG_CSV_URL.includes("?") ? "&" : "?";
+      const res = await fetchWithTimeout(`${CATALOG_CSV_URL}${sep}_cb=${Date.now()}`, 3000);
+      if (res.ok) {
+        const active = parseCsv(await res.text()).filter((i) => i.activo);
+        if (active.length) return active;
+      }
+    } catch {
+      // Continúa a respaldos locales
+    }
+  }
+
   try {
-    const res = await fetch("./data/catalog.json?_cb=" + Date.now(), { cache: "no-store" });
+    const res = await fetchWithTimeout(`./data/catalog.json?_cb=${Date.now()}`, 2000);
     if (res.ok) {
       const json = await res.json();
       const list = Array.isArray(json) ? json : json.items;
@@ -112,27 +162,11 @@ async function loadItems() {
         return list.filter((i) => i.activo !== false);
       }
     }
-  } catch {}
-
-  if (localData.length) return localData;
-  if (!CATALOG_CSV_URL) return FALLBACK_ITEMS;
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 2500);
-  try {
-    const sep = CATALOG_CSV_URL.includes("?") ? "&" : "?";
-    const res = await fetch(`${CATALOG_CSV_URL}${sep}_cb=${Date.now()}`, {
-      cache: "no-store",
-      signal: controller.signal
-    });
-    if (!res.ok) return FALLBACK_ITEMS;
-    const active = parseCsv(await res.text()).filter((i) => i.activo);
-    return active.length ? active : FALLBACK_ITEMS;
   } catch {
-    return FALLBACK_ITEMS;
-  } finally {
-    clearTimeout(timeout);
+    // Continúa a FALLBACK_ITEMS
   }
+
+  return localData.length ? localData : FALLBACK_ITEMS;
 }
 
 function openDetail(item) {
@@ -141,30 +175,40 @@ function openDetail(item) {
   if (!modal) return;
 
   const metaParts = [item.coleccion, item.categoria, item.id].filter(Boolean);
-  document.getElementById("detail-meta").textContent = metaParts.join(" · ") || "Bodega Studio";
-  document.getElementById("detail-status").textContent = item.estado || "Disponible";
-  document.getElementById("detail-price").textContent = formatPrice(item);
-  document.getElementById("detail-title").textContent = item.titulo || item.id || "Pieza";
-  document.getElementById("detail-notes").textContent = item.descripcion_limpia || "";
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  setText("detail-meta", metaParts.join(" · ") || "Bodega Studio");
+  setText("detail-status", item.estado || "Disponible");
+  setText("detail-price", formatPrice(item));
+  setText("detail-title", item.titulo || item.id || "Pieza");
+  setText("detail-notes", item.descripcion_limpia || "");
 
   const media = document.getElementById("detail-media");
-  media.innerHTML = item.imagen_url
-    ? `<img src="${escapeHtml(item.imagen_url)}" alt="${escapeHtml(item.titulo || "")}" class="w-full h-full object-cover">`
-    : `<div class="w-full h-full flex items-center justify-center text-xs text-[#666666]">Imagen pendiente</div>`;
+  if (media) {
+    media.innerHTML = item.imagen_url
+      ? `<img src="${escapeHtml(item.imagen_url)}" alt="${escapeHtml(item.titulo || "")}" class="w-full h-full object-cover">`
+      : `<div class="w-full h-full flex items-center justify-center text-xs text-[#666666]">Imagen pendiente</div>`;
+  }
 
-  const specs = [
-    ["Colección", item.coleccion],
-    ["Material / Formato", item.material_o_formato],
-    ["Medidas / Talla", item.medidas_o_talla],
-    ["Stock", item.stock]
-  ].filter(([, val]) => val !== undefined && val !== "");
+  const specsEl = document.getElementById("detail-specs");
+  if (specsEl) {
+    const specs = [
+      ["Colección", item.coleccion],
+      ["Material / Formato", item.material_o_formato],
+      ["Medidas / Talla", item.medidas_o_talla],
+      ["Stock", item.stock]
+    ].filter(([, val]) => val !== undefined && val !== "");
 
-  document.getElementById("detail-specs").innerHTML = specs
-    .map(
-      ([k, val]) =>
-        `<div class="flex justify-between gap-3"><dt class="text-[#666666]">${escapeHtml(k)}</dt><dd class="font-medium text-right">${escapeHtml(val)}</dd></div>`
-    )
-    .join("");
+    specsEl.innerHTML = specs
+      .map(
+        ([k, val]) =>
+          `<div class="flex justify-between gap-3"><dt class="text-[#666666]">${escapeHtml(k)}</dt><dd class="font-medium text-right">${escapeHtml(val)}</dd></div>`
+      )
+      .join("");
+  }
 
   modal.classList.add("open");
 }
@@ -248,7 +292,17 @@ function setFilter(key) {
   render();
 }
 
+function setupForm() {
+  const form = document.getElementById("order-form");
+  if (!form) return;
+  if (!form.getAttribute("action")) {
+    form.setAttribute("action", FORMSUBMIT_ACTION);
+    form.setAttribute("method", "POST");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  // Solo filtros usan preventDefault; enlaces externos (Patreon, etc.) funcionan normal
   document.querySelectorAll("[data-filter]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -269,10 +323,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     el.addEventListener("click", closeModals);
   });
 
-  try {
-    state.items = await loadItems();
-  } catch {
-    state.items = FALLBACK_ITEMS;
-  }
+  setupForm();
+
+  // Pinta respaldo inmediato para que nunca se quede en "Cargando catálogo..."
+  state.items = FALLBACK_ITEMS;
   render();
+
+  try {
+    const loaded = await loadItems();
+    if (Array.isArray(loaded) && loaded.length) {
+      state.items = loaded;
+      render();
+    }
+  } catch {
+    // Mantiene FALLBACK_ITEMS
+  }
 });
