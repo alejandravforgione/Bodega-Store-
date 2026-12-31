@@ -148,9 +148,7 @@ async function loadItems() {
         const active = parseCsv(await res.text()).filter((i) => i.activo);
         if (active.length) return active;
       }
-    } catch {
-      // Continúa a respaldos locales
-    }
+    } catch {}
   }
 
   try {
@@ -162,9 +160,7 @@ async function loadItems() {
         return list.filter((i) => i.activo !== false);
       }
     }
-  } catch {
-    // Continúa a FALLBACK_ITEMS
-  }
+  } catch {}
 
   return localData.length ? localData : FALLBACK_ITEMS;
 }
@@ -302,7 +298,6 @@ function setupForm() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  // Solo filtros usan preventDefault; enlaces externos (Patreon, etc.) funcionan normal
   document.querySelectorAll("[data-filter]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -325,7 +320,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   setupForm();
 
-  // Pinta respaldo inmediato para que nunca se quede en "Cargando catálogo..."
   state.items = FALLBACK_ITEMS;
   render();
 
@@ -335,7 +329,5 @@ document.addEventListener("DOMContentLoaded", async () => {
       state.items = loaded;
       render();
     }
-  } catch {
-    // Mantiene FALLBACK_ITEMS
-  }
+  } catch {}
 });
