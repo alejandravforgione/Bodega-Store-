@@ -1,0 +1,228 @@
+{
+  "config": {
+    "mostrarPendientes": true
+  },
+  "studio": {
+    "name": "BODEGA STUDIO",
+    "paymentMethods": [
+      {
+        "title": "Pago Móvil",
+        "details": [
+          "Banco: Banesco (0134) — Demo",
+          "Teléfono: 0412-0000000",
+          "C.I. / RIF: V-00.000.000"
+        ],
+        "copyValue": "04120000000"
+      },
+      {
+        "title": "Transferencia Bancaria",
+        "details": [
+          "Banco: Banesco Corriente",
+          "Titular: Bodega Studio",
+          "Cuenta: 0134-0000-00-0000000000"
+        ],
+        "copyValue": "01340000000000000000"
+      },
+      {
+        "title": "Binance Pay (USDT)",
+        "details": [
+          "Pay ID: 000000000 (Demo)",
+          "Red: Binance Pay / TRC20",
+          "Moneda: USDT"
+        ],
+        "copyValue": "000000000"
+      }
+    ]
+  },
+  "banner": {
+    "badge": "Oferta de lanzamiento",
+    "title": "Drop 01 · Figuras 3D & Packs STL",
+    "subtitle": "Piezas terminadas a mano y modelos listos para imprimir con 20% de descuento en packs de lanzamiento.",
+    "ctaLabel": "Explorar Drop 01",
+    "ctaTargetItemId": "figura-01"
+  },
+  "cursos": {
+    "badge": "Próximamente",
+    "title": "Talleres Bodega Studio",
+    "description": "Formación práctica en acabados pintados a mano y flujo de impresión 3D.",
+    "ctaLabel": "Avísame al abrir",
+    "ctaHref": "mailto:hola@bodegastudio.com?subject=Lista%20de%20espera%20Cursos%20Bodega%20Studio"
+  },
+  "items": [
+    {
+      "id": "figura-01",
+      "activo": true,
+      "novedad": true,
+      "novedadLabel": "Modelo nuevo",
+      "category": "figuras",
+      "categoryLabel": "Figuras 3D",
+      "collection": "Colección 01",
+      "title": "Centinela Botánico 01",
+      "status": "Disponible",
+      "statusType": "available",
+      "material": "Resina 8K pintada a mano + laca mate",
+      "dimensions": "18 × 12 × 10 cm",
+      "availability": "3 en stock",
+      "price": "$145 USD",
+      "coverImage": "./assets/pieza-01/cover.jpg",
+      "turntable": {
+        "enabled": true,
+        "framesCount": 12,
+        "pathTemplate": "./assets/pieza-01/frame-{index}.jpg"
+      },
+      "description": "Escultura de autor impresa en resina 8K, lijada manualmente y pintada por capas con acabado satinado de galería.",
+      "ctaLabel": "Ver pieza / Comprar"
+    },
+    {
+      "id": "figura-02",
+      "activo": true,
+      "novedad": true,
+      "novedadLabel": "Edición 1/1",
+      "category": "figuras",
+      "categoryLabel": "Figuras 3D",
+      "collection": "Colección 01",
+      "title": "Kitsune Urbano — Edición Atelier",
+      "status": "Últimas unidades",
+      "statusType": "low",
+      "material": "Resina 8K pintada a mano + base mineral",
+      "dimensions": "22 × 14 × 13 cm",
+      "availability": "Pieza única 1/1",
+      "price": "$210 USD",
+      "coverImage": "./assets/pieza-02/cover.jpg",
+      "turntable": {
+        "enabled": true,
+        "framesCount": 12,
+        "pathTemplate": "./assets/pieza-02/frame-{index}.jpg"
+      },
+      "description": "Edición numerada 1/1 con ensamble magnético, pintura acrílica a pincel fino y certificado físico firmado.",
+      "ctaLabel": "Ver pieza / Comprar"
+    },
+    {
+      "id": "stl-01",
+      "activo": true,
+      "novedad": true,
+      "novedadLabel": "Pack STL",
+      "category": "stl",
+      "categoryLabel": "Archivos STL",
+      "collection": "Colección 01",
+      "title": "Centinela Botánico — Kit Impresión",
+      "status": "Descarga Digital",
+      "statusType": "digital",
+      "includesSummary": "STL pre-soportados + sin soportes, base separada, guía PDF",
+      "includesList": [
+        "Figura principal en 5 partes con encajes (STL sin soportes)",
+        "Versión completa pre-soportada para resina (STL)",
+        "Base escénica separada + Guía PDF de escala e impresión"
+      ],
+      "formatSpecs": "STL / OBJ · Escala 1:10 · Resina y FDM",
+      "availability": "Entrega digital inmediata tras validación",
+      "price": "$24 USD",
+      "coverImage": "./assets/stl-01/cover.jpg",
+      "turntable": {
+        "enabled": false,
+        "framesCount": 0,
+        "pathTemplate": ""
+      },
+      "description": "Paquete probado en impresoras SLA 8K y FDM con cortes limpios para facilitar el pintado.",
+      "ctaLabel": "Ver detalles / Adquirir STL"
+    },
+    {
+      "id": "stl-02",
+      "activo": true,
+      "novedad": true,
+      "novedadLabel": "Pack ×4",
+      "category": "stl",
+      "categoryLabel": "Archivos STL",
+      "collection": "Colección 01",
+      "title": "Pack Peanas Arquitectónicas (×4)",
+      "status": "Descarga Digital",
+      "statusType": "digital",
+      "includesSummary": "4 bases escénicas STL sin soportes + pre-soportadas + OBJ",
+      "includesList": [
+        "4 diseños geométricos en 75 mm y 100 mm",
+        "Versiones listas para cama FDM y pre-soportadas para resina",
+        "Mallas maestras en formato OBJ"
+      ],
+      "formatSpecs": "STL / OBJ · 75 / 100 mm · Resina y FDM",
+      "availability": "Entrega digital inmediata tras validación",
+      "price": "$15 USD",
+      "coverImage": "./assets/stl-02/cover.jpg",
+      "turntable": {
+        "enabled": false,
+        "framesCount": 0,
+        "pathTemplate": ""
+      },
+      "description": "Conjunto de bases minimalistas diseñadas para elevar figuras de colección.",
+      "ctaLabel": "Ver detalles / Adquirir STL"
+    },
+    {
+      "id": "merch-01",
+      "activo": true,
+      "novedad": false,
+      "category": "merch",
+      "categoryLabel": "Merch",
+      "collection": "Colección 01",
+      "title": "Sneaker Intervenido \"Archive 01\"",
+      "status": "Últimas unidades",
+      "statusType": "low",
+      "material": "Cuero / Lona intervenida a mano + sellador",
+      "dimensions": "Talla 42 EUR (US 9)",
+      "availability": "Pieza única 1/1",
+      "price": "$180 USD",
+      "coverImage": "./assets/merch-01/cover.jpg",
+      "turntable": {
+        "enabled": false,
+        "framesCount": 0,
+        "pathTemplate": ""
+      },
+      "description": "Calzado intervenido manualmente con pintura flexible para cuero y capa protectora mate.",
+      "ctaLabel": "Ver pieza / Comprar"
+    },
+    {
+      "id": "merch-02",
+      "activo": true,
+      "novedad": false,
+      "category": "merch",
+      "categoryLabel": "Merch",
+      "collection": "Colección 01",
+      "title": "Franela Boxy Fit \"Atelier Grid\"",
+      "status": "Disponible",
+      "statusType": "available",
+      "material": "Algodón pesado 280 gsm · Estampa DTF",
+      "dimensions": "Talla L (Corte amplio)",
+      "availability": "6 en stock",
+      "price": "$42 USD",
+      "coverImage": "./assets/merch-02/cover.jpg",
+      "turntable": {
+        "enabled": false,
+        "framesCount": 0,
+        "pathTemplate": ""
+      },
+      "description": "Prenda boxy de alto gramaje con gráfico de colección y etiqueta tejida.",
+      "ctaLabel": "Ver pieza / Comprar"
+    },
+    {
+      "id": "borrador-oculto",
+      "activo": false,
+      "novedad": false,
+      "category": "figuras",
+      "categoryLabel": "Figuras 3D",
+      "collection": "Colección 02",
+      "title": "Busto Monolito (Próximo Drop)",
+      "status": "Borrador",
+      "statusType": "soldout",
+      "material": "Resina UV",
+      "dimensions": "16 × 10 × 9 cm",
+      "availability": "No publicado",
+      "price": "$120 USD",
+      "coverImage": "./assets/pieza-03/cover.jpg",
+      "turntable": {
+        "enabled": false,
+        "framesCount": 0,
+        "pathTemplate": ""
+      },
+      "description": "Ítem inactivo que no debe mostrarse en la grilla hasta marcar activo: true.",
+      "ctaLabel": "Ver pieza / Comprar"
+    }
+  ]
+}
