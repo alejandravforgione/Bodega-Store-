@@ -93,39 +93,35 @@ function escapeHtml(v) {
 }
 
 async function loadItems() {
-  const fallback =
-    Array.isArray(window.CATALOG_DATA) && window.CATALOG_DATA.length
-      ? window.CATALOG_DATA.filter((i) => i.activo !== false)
-      : [
-          {
-            id: "fig-01",
-            titulo: "Busto Hulk",
-            categoria: "Figuras 3D",
-            precio: "20.00",
-            moneda: "USD",
-            activo: true,
-            notas: "Edición de prueba local."
-          },
-          {
-            id: "fig-02",
-            titulo: "Batimobil Version Personalizada",
-            categoria: "Figuras 3D",
-            precio: "12.00",
-            moneda: "USD",
-            activo: true,
-            notas: "Edición de prueba local."
-          },
-          {
-            id: "fig-03",
-            titulo: "Porta-incienso Buda",
-            categoria: "Figuras 3D",
-            precio: "8.00",
-            moneda: "USD",
-            activo: true,
-            notas: "Edición de prueba local."
-          }
-        ];
+  const localData = Array.isArray(window.CATALOG_DATA)
+    ? window.CATALOG_DATA.filter((i) => i.activo !== false)
+    : [];
 
+  try {
+    const res = await fetch("./data/catalog.json?_cb=" + Date.now(), { cache: "no-store" });
+    if (res.ok) {
+      const json = await res.json();
+      const list = Array.isArray(json) ? json : json.items;
+      if (Array.isArray(list) && list.length) {
+        return list.filter((i) => i.activo !== false);
+      }
+    }
+  } catch {
+    // Continúa al siguiente respaldo
+  }
+
+  if (localData.length) return localData;
+
+  if (!CATALOG_CSV_URL) return [];
+  try {
+    const sep = CATALOG_CSV_URL.includes("?") ? "&" : "?";
+    const res = await fetch(`${CATALOG_CSV_URL}${sep}_cb=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return [];
+    return parseCsv(await res.text()).filter((i) => i.activo);
+  } catch {
+    return [];
+  }
+}
   if (!CATALOG_CSV_URL) return fallback;
   try {
     const sep = CATALOG_CSV_URL.includes("?") ? "&" : "?";
