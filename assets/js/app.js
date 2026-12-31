@@ -97,28 +97,45 @@ async function loadItems() {
     Array.isArray(window.CATALOG_DATA) && window.CATALOG_DATA.length
       ? window.CATALOG_DATA.filter((i) => i.activo !== false)
       : [
-          { id: "fig-01", titulo: "Busto Hulk", categoria: "Figuras 3D", precio: "20.00", moneda: "USD", activo: true, notas: "Edición de prueba local." },
-          { id: "fig-02", titulo: "Batimobil Version Personalizada", categoria: "Figuras 3D", precio: "12.00", moneda: "USD", activo: true, notas: "Edición de prueba local." },
-          { id: "fig-03", titulo: "Porta-incienso Buda", categoria: "Figuras 3D", precio: "8.00", moneda: "USD", activo: true, notas: "Edición de prueba local." }
+          {
+            id: "fig-01",
+            titulo: "Busto Hulk",
+            categoria: "Figuras 3D",
+            precio: "20.00",
+            moneda: "USD",
+            activo: true,
+            notas: "Edición de prueba local."
+          },
+          {
+            id: "fig-02",
+            titulo: "Batimobil Version Personalizada",
+            categoria: "Figuras 3D",
+            precio: "12.00",
+            moneda: "USD",
+            activo: true,
+            notas: "Edición de prueba local."
+          },
+          {
+            id: "fig-03",
+            titulo: "Porta-incienso Buda",
+            categoria: "Figuras 3D",
+            precio: "8.00",
+            moneda: "USD",
+            activo: true,
+            notas: "Edición de prueba local."
+          }
         ];
 
   if (!CATALOG_CSV_URL) return fallback;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3000);
   try {
     const sep = CATALOG_CSV_URL.includes("?") ? "&" : "?";
-    const res = await fetch(`${CATALOG_CSV_URL}${sep}_cb=${Date.now()}`, {
-      cache: "no-store",
-      signal: controller.signal
-    });
+    const res = await fetch(`${CATALOG_CSV_URL}${sep}_cb=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) return fallback;
     const parsed = parseCsv(await res.text());
     const active = parsed.filter((i) => i.activo);
     return active.length ? active : fallback;
   } catch {
     return fallback;
-  } finally {
-    clearTimeout(timer);
   }
 }
 
