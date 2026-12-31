@@ -117,7 +117,6 @@ async function loadItems() {
   if (localData.length) return localData;
   if (!CATALOG_CSV_URL) return FALLBACK_ITEMS;
 
-  // Corta el fetch si Google Sheets tarda más de 2.5 segundos
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 2500);
   try {
@@ -133,19 +132,6 @@ async function loadItems() {
     return FALLBACK_ITEMS;
   } finally {
     clearTimeout(timeout);
-  }
-}
-  if (localData.length) return localData;
-
-  if (!CATALOG_CSV_URL) return FALLBACK_ITEMS;
-  try {
-    const sep = CATALOG_CSV_URL.includes("?") ? "&" : "?";
-    const res = await fetch(`${CATALOG_CSV_URL}${sep}_cb=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) return FALLBACK_ITEMS;
-    const active = parseCsv(await res.text()).filter((i) => i.activo);
-    return active.length ? active : FALLBACK_ITEMS;
-  } catch {
-    return FALLBACK_ITEMS;
   }
 }
 
