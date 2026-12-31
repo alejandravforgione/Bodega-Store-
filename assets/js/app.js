@@ -1,6 +1,12 @@
 const CATALOG_CSV_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vQyDG7nYL0wG5O1I4Y7ktZVhR1JfefxCAp7coHEK4hfGJYK3a5pc4c9s49dHqPKRDZ9VVuQH2-OXs64/pub?gid=0&single=true&output=csv";
 
+const FALLBACK_ITEMS = [
+  { id: "fig-01", titulo: "Busto Hulk", categoria: "Figuras 3D", precio: "20.00", moneda: "USD", activo: true, notas: "Edición de prueba local." },
+  { id: "fig-02", titulo: "Batimobil Version Personalizada", categoria: "Figuras 3D", precio: "12.00", moneda: "USD", activo: true, notas: "Edición de prueba local." },
+  { id: "fig-03", titulo: "Porta-incienso Buda", categoria: "Figuras 3D", precio: "8.00", moneda: "USD", activo: true, notas: "Edición de prueba local." }
+];
+
 const state = { items: [], filter: "all", selectedItem: null };
 
 const CATEGORY_LABELS = {
@@ -112,26 +118,15 @@ async function loadItems() {
 
   if (localData.length) return localData;
 
-  if (!CATALOG_CSV_URL) return [];
+  if (!CATALOG_CSV_URL) return FALLBACK_ITEMS;
   try {
     const sep = CATALOG_CSV_URL.includes("?") ? "&" : "?";
     const res = await fetch(`${CATALOG_CSV_URL}${sep}_cb=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) return [];
-    return parseCsv(await res.text()).filter((i) => i.activo);
+    if (!res.ok) return FALLBACK_ITEMS;
+    const active = parseCsv(await res.text()).filter((i) => i.activo);
+    return active.length ? active : FALLBACK_ITEMS;
   } catch {
-    return [];
-  }
-}
-  if (!CATALOG_CSV_URL) return fallback;
-  try {
-    const sep = CATALOG_CSV_URL.includes("?") ? "&" : "?";
-    const res = await fetch(`${CATALOG_CSV_URL}${sep}_cb=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) return fallback;
-    const parsed = parseCsv(await res.text());
-    const active = parsed.filter((i) => i.activo);
-    return active.length ? active : fallback;
-  } catch {
-    return fallback;
+    return FALLBACK_ITEMS;
   }
 }
 
@@ -269,6 +264,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     el.addEventListener("click", closeModals);
   });
 
-  state.items = await loadItems();
+  try {
+    state.items = await loadItems();
+  } catch {
+    state.items = FALLBACK_ITEMS;
+  }
   render();
 });
