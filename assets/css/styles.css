@@ -158,9 +158,13 @@ body {
 }
 
 .modal-backdrop.open {
-  display: flex !important;
+  display: flex;
   opacity: 1;
   pointer-events: auto;
+}
+
+.modal-backdrop.hidden {
+  display: none;
 }
 
 .modal-container {
