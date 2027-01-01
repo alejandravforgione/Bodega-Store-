@@ -10,7 +10,9 @@
   --text-secondary: #666666;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -149,12 +151,14 @@ body {
 
 /* Modal limpio */
 .modal-backdrop {
+  display: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.18s ease-out;
 }
 
 .modal-backdrop.open {
+  display: flex !important;
   opacity: 1;
   pointer-events: auto;
 }
