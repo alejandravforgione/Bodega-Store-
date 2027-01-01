@@ -158,13 +158,9 @@ body {
 }
 
 .modal-backdrop.open {
-  display: flex;
+  display: flex !important;
   opacity: 1;
   pointer-events: auto;
-}
-
-.modal-backdrop.hidden {
-  display: none;
 }
 
 .modal-container {
@@ -177,7 +173,6 @@ body {
   transform: translateY(0);
   opacity: 1;
 }
-
 /* Toast discreto */
 .gallery-toast {
   transition: opacity 0.18s ease, transform 0.18s ease;
