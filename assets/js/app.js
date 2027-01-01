@@ -141,3 +141,43 @@ async function loadItems() {
     : [];
 
   if (CATALOG_CSV_URL) {
+    try {
+      const sep = CATALOG_CSV_URL.includes("?") ? "&" : "?";
+      const res = await fetchWithTimeout(`${CATALOG_CSV_URL}${sep}_cb=${Date.now()}`, 3000);
+      if (res.ok) {
+        const active = parseCsv(await res.text()).filter((i) => i.activo);
+        if (active.length) return active;
+      }
+    } catch {}
+  }
+
+  try {
+    const res = await fetchWithTimeout(`./data/catalog.json?_cb=${Date.now()}`, 2000);
+    if (res.ok) {
+      const json = await res.json();
+      const list = Array.isArray(json) ? json : json.items;
+      if (Array.isArray(list) && list.length) {
+        return list.filter((i) => i.activo !== false);
+      }
+    }
+  } catch {}
+
+  return localData.length ? localData : FALLBACK_ITEMS;
+}
+
+function openDetail(item) {
+  state.selectedItem = item;
+  const modal = document.getElementById("product-detail-modal");
+  if (!modal) return;
+
+  const metaParts = [item.coleccion, item.categoria, item.id].filter(Boolean);
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  setText("detail-meta", metaParts.join(" · ") || "Bodega Studio");
+  setText("detail-status", item.estado || "Disponible");
+  setText("detail-price", formatPrice(item));
+  setText("detail-title", item.titulo || item.id || "Pieza");
+  setText("detail-notes", item.descripcion_limpia || "");
