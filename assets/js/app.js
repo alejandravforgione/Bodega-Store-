@@ -181,3 +181,60 @@ function openDetail(item) {
   setText("detail-price", formatPrice(item));
   setText("detail-title", item.titulo || item.id || "Pieza");
   setText("detail-notes", item.descripcion_limpia || "");
+
+  const media = document.getElementById("detail-media");
+  if (media) {
+    media.innerHTML = item.imagen_url
+      ? `<img src="${escapeHtml(item.imagen_url)}" alt="${escapeHtml(item.titulo || "")}" class="w-full h-full object-cover">`
+      : `<div class="w-full h-full flex items-center justify-center text-xs text-[#666666]">Imagen pendiente</div>`;
+  }
+
+  const specsEl = document.getElementById("detail-specs");
+  if (specsEl) {
+    const specs = [
+      ["Colección", item.coleccion],
+      ["Material / Formato", item.material_o_formato],
+      ["Medidas / Talla", item.medidas_o_talla],
+      ["Stock", item.stock]
+    ].filter(([, val]) => val !== undefined && val !== "");
+
+    specsEl.innerHTML = specs
+      .map(
+        ([k, val]) =>
+          `<div class="flex justify-between gap-3"><dt class="text-[#666666]">${escapeHtml(k)}</dt><dd class="font-medium text-right">${escapeHtml(val)}</dd></div>`
+      )
+      .join("");
+  }
+
+  modal.hidden = false;
+  modal.classList.remove("hidden");
+  modal.classList.add("flex", "open");
+  modal.style.setProperty("display", "flex", "important");
+  modal.style.setProperty("opacity", "1", "important");
+  modal.style.setProperty("pointer-events", "auto", "important");
+}
+
+function openOrderModal(modelName = "") {
+  closeModals();
+  const modelInput = document.getElementById("order-model");
+  if (modelInput && modelName) modelInput.value = modelName;
+  const modal = document.getElementById("order-modal");
+  if (!modal) return;
+  modal.hidden = false;
+  modal.classList.remove("hidden");
+  modal.classList.add("flex", "open");
+  modal.style.setProperty("display", "flex", "important");
+  modal.style.setProperty("opacity", "1", "important");
+  modal.style.setProperty("pointer-events", "auto", "important");
+}
+
+function closeModals() {
+  document.querySelectorAll(".modal-backdrop").forEach((m) => {
+    m.classList.remove("open", "flex");
+    m.classList.add("hidden");
+    m.hidden = true;
+    m.style.removeProperty("display");
+    m.style.removeProperty("opacity");
+    m.style.removeProperty("pointer-events");
+  });
+}
